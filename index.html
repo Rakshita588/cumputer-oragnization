@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cache Memory Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Cache Memory Simulator</h1>
+        <p>See how the CPU, cache memory and RAM work together</p>
+    </header>
+
+    <main>
+        <section class="panel cpu">
+            <h2>CPU</h2>
+            <p>The CPU requests a memory block.</p>
+            <div class="controls">
+                <label for="blockInput">Memory block (0–7):</label>
+                <input id="blockInput" type="number" min="0" max="7" step="1" placeholder="Example: 3">
+                <button id="requestButton" onclick="accessBlock()">Request data</button>
+            </div>
+        </section>
+
+        <div class="arrow">↓</div>
+
+        <section class="panel cache">
+            <h2>Cache Memory <small>(4 lines)</small></h2>
+            <p>Fast memory checked first by the CPU.</p>
+            <div id="cacheContainer" class="memory-grid"></div>
+        </section>
+
+        <div class="arrow">↓</div>
+
+        <section class="panel ram">
+            <h2>Main Memory (RAM) <small>(8 blocks)</small></h2>
+            <p>Valid memory blocks in this simulator.</p>
+            <div id="ramContainer" class="memory-grid"></div>
+        </section>
+
+        <section class="panel result">
+            <h2>Simulation result</h2>
+            <p id="status" aria-live="polite">Waiting for a CPU request...</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat"><span>Cache hits</span><strong id="hits">0</strong></div>
+            <div class="stat"><span>Cache misses</span><strong id="misses">0</strong></div>
+            <div class="stat"><span>Hit ratio</span><strong id="hitRatio">0%</strong></div>
+            <div class="stat"><span>Miss ratio</span><strong id="missRatio">0%</strong></div>
+        </section>
+
+        <button class="reset" onclick="resetSimulation()">Reset simulation</button>
+        <p class="note">Mapping method: Direct Mapping. Cache line = RAM block number modulo 4.</p>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
